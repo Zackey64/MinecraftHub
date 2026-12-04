@@ -1,0 +1,21 @@
+# Minecraft
+/minecraft/*
+!/minecraft/.gitkeep
+
+# Backups
+/backups/*
+!/backups/.gitkeep
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Laravel
+/dashboard/vendor/
+/dashboard/node_modules/
+/dashboard/database/*.sqlite*
+/dashboard/public/build/
+
+# Logs
+*.log

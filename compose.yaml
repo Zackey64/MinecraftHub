@@ -1,0 +1,43 @@
+name: minecrafthub
+
+services:
+    minecraft:
+        image: itzg/minecraft-server:${JAVA_TAG:-java25}
+        container_name: ${CONTAINER_NAME:-mc-test}
+
+        ports:
+            - "25565:25565"
+
+        environment:
+            EULA: "TRUE"
+
+            # バージョン
+            TYPE: ${MC_TYPE:-VANILLA}
+            VERSION: ${MC_VERSION:-26.3}
+            NEOFORGE_VERSION: ${NEOFORGE_VERSION:-latest}
+
+            # リソース
+            MEMORY: ${MC_MEMORY:-4G}
+
+            # ワールド設定
+            SEED: ${MC_SEED:-}
+            MODE: ${MC_MODE:-survival}
+            DIFFICULTY: ${MC_DIFFICULTY:-normal}
+            MAX_PLAYERS: ${MC_MAX_PLAYERS:-3}
+            PVP: ${MC_PVP:-true}
+
+            # パフォーマンス
+            VIEW_DISTANCE: ${MC_VIEW_DISTANCE:-8}
+            SIMULATION_DISTANCE: ${MC_SIMULATION_DISTANCE:-6}
+
+            # サーバー管理
+            ENABLE_RCON: "TRUE"
+            ONLINE_MODE: "TRUE"
+            MOTD: ${MC_NAME:-MinecraftHub}
+            STOP_DURATION: 120
+
+        volumes:
+            - ./minecraft/${WORLD_DIRECTORY:-test}:/data
+
+        stop_grace_period: 150s
+        restart: "no"

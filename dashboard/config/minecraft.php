@@ -13,4 +13,6 @@ return [
         '1.21.4' => 'java21',
         '1.21.5' => 'java21',
     ],
+
+    'data_path' => env('MINECRAFT_DATA_PATH'),
 ];

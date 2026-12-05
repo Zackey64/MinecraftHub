@@ -97,3 +97,54 @@ sail ps
 ```
 
 APP_URL の変更だけでは公開ポートは変更されない。
+
+
+# 環境構築手順
+
+### 環境設定
+`MinecraftHub` で実行
+``` bash
+# MinecraftHub(ルート)の環境変数
+cp .env.example .env
+# dashboard（Laravel）の環境変数
+cp dashboard/.env.example dashboard/.env
+```
+
+### Composerの依存関係をインストール
+`MinecraftHub/dashboard` で実行（`cd dashboard` で移動）
+``` bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php84-composer:latest \
+    composer install
+```
+
+### バックエンド（Sail）初期設定
+`MinecraftHub/dashboard` で実行
+``` bash
+sail up -d
+
+sail artisan key:generate
+
+touch database/database.sqlite
+
+sail artisan migrate
+```
+
+### フロントエンド（Vite）初期設定
+`MinecraftHub/dashboard` で実行
+``` bash
+sail npm install
+sail npm run dev
+```
+
+### Minecraftサーバーの起動
+`MinecraftHub` で実行
+``` bash
+docker compose up -d
+
+# Log
+docker compose logs -f minecraft
+```

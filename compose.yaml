@@ -6,15 +6,22 @@ services:
         container_name: ${CONTAINER_NAME:-mc-test}
 
         ports:
-            - "25565:25565"
+            - "25565:25565/tcp"
+            - "19132:19132/tcp"
+            - "19132:19132/udp"
 
         environment:
             EULA: "TRUE"
+            TZ: Asia/Tokyo
 
             # バージョン
-            TYPE: ${MC_TYPE:-VANILLA}
+            TYPE: ${MC_TYPE:-PAPER}
             VERSION: ${MC_VERSION:-26.3}
-            NEOFORGE_VERSION: ${NEOFORGE_VERSION:-latest}
+
+            # プラグイン
+            PLUGINS: |
+                https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+                https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
 
             # リソース
             MEMORY: ${MC_MEMORY:-4G}
@@ -32,7 +39,15 @@ services:
 
             # サーバー管理
             ENABLE_RCON: "TRUE"
+            RCON_PASSWORD: ${MC_RCON_PASSWORD:?Required}
             ONLINE_MODE: "TRUE"
+
+            # ホワイトリスト
+            ENABLE_WHITELIST: "TRUE"
+            ENFORCE_WHITELIST: "TRUE"
+            WHITELIST: ${MC_WHITELIST:-}
+            EXISTING_WHITELIST_FILE: SKIP
+
             MOTD: ${MC_NAME:-MinecraftHub}
             STOP_DURATION: 120
 

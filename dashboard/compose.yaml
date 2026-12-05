@@ -19,6 +19,7 @@ services:
             IGNITION_LOCAL_SITES_PATH: '${PWD}'
         volumes:
             - '.:/var/www/html'
+            - '../minecraft:/minecraft-data'
         networks:
             - sail
         depends_on: {}

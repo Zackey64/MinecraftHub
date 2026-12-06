@@ -2,7 +2,7 @@
 
 return [
     'types' => [
-        'VANILLA'  => 'Vanilla',
+        'VANILLA' => 'Vanilla',
         'NEOFORGE' => 'NeoForge',
     ],
 

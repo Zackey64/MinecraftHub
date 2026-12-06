@@ -1,16 +1,23 @@
 @props([
     'name',
     'label',
-    'options',
+    'options' => [],
     'value' => null,
     'optionValue' => 'id',
     'optionLabel' => 'name',
-    'placeholder' => 'すべて',
+    'placeholder' => null,
 ])
 
+@php
+    $selected = old($name, $value ?? request($name));
+
+    if ($selected instanceof \BackedEnum) {
+        $selected = $selected->value;
+    }
+@endphp
+
 <div>
-    <label for="{{ $name }}"
-        class="mb-1 block text-xs  text-gray-600">
+    <label for="{{ $name }}" class="mb-1 block text-sm text-gray-600">
         {{ $label }}
     </label>
 
@@ -18,26 +25,38 @@
         id="{{ $name }}"
         name="{{ $name }}"
         {{ $attributes->merge([
-            'class' => 'w-full px-3 py-1 rounded-lg border border-gray-300 text-sm'
+            'class' => 'w-full px-3 py-1 rounded-lg border border-gray-300 text-base'
         ]) }}
     >
-        <option value="">{{ $placeholder }}</option>
+        @if ($placeholder !== null)
+            <option value="">{{ $placeholder }}</option>
+        @endif
 
         @foreach ($options as $option)
+            @php
+                if ($option instanceof \BackedEnum) {
+                    $key = $option->value;
+                    $text = $option->name;
+                } elseif (is_scalar($option)) {
+                    $key = $option;
+                    $text = $option;
+                } else {
+                    $key = data_get($option, $optionValue);
+                    $text = data_get($option, $optionLabel);
+                }
+            @endphp
+
             <option
-                value="{{ data_get($option, $optionValue) }}"
-                @selected(
-                    (string) old($name, $value ?? request($name)) === (string) data_get($option, $optionValue)
-                )
+                value="{{ $key }}"
+                @selected((string) $selected === (string) $key)
             >
-                {{ data_get($option, $optionLabel) }}
+                {{ $text }}
             </option>
         @endforeach
     </select>
-    
-    {{-- エラー --}}
+
     @error($name)
-        <p class="mt-1 text-xs text-red-600">
+        <p class="mt-1 text-sm text-red-600">
             {{ $message }}
         </p>
     @enderror

@@ -45,8 +45,7 @@ services:
             # ホワイトリスト
             ENABLE_WHITELIST: "TRUE"
             ENFORCE_WHITELIST: "TRUE"
-            WHITELIST: ${MC_WHITELIST:-}
-            EXISTING_WHITELIST_FILE: SKIP
+            EXISTING_WHITELIST_FILE: "SKIP"
 
             MOTD: ${MC_NAME:-MinecraftHub}
             STOP_DURATION: 120

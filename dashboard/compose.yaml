@@ -1,11 +1,12 @@
 services:
     laravel.test:
         build:
-            context: './vendor/laravel/sail/runtimes/8.5'
+            context: './docker/8.5'
             dockerfile: Dockerfile
             args:
                 WWWGROUP: '${WWWGROUP}'
-        image: 'sail-8.5/app'
+                DOCKER_GID: '${DOCKER_GID}'
+        image: minecrafthub-8.5/app
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         ports:
@@ -20,6 +21,7 @@ services:
         volumes:
             - '.:/var/www/html'
             - '../minecraft:/minecraft-data'
+            - '/var/run/docker.sock:/var/run/docker.sock'
         networks:
             - sail
         depends_on: {}

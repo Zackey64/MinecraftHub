@@ -14,6 +14,7 @@
         <x-layouts.header />
 
         <main class="p-4 w-full flex-1">
+            <x-layouts.alert />
             {{ $slot }}
         </main>
 
